@@ -1,0 +1,27 @@
+name: Insta Bot Run
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # بيشتغل تلقائياً كل 6 ساعات
+  workflow_dispatch: # زر لتشغيله يدوياً بأي وقت
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Install dependencies
+        run: pip install instagrapi python-dotenv
+
+      - name: Run Bot
+        env:
+          INSTA_USER: ${{ secrets.INSTA_USER }}
+          INSTA_PASS: ${{ secrets.INSTA_PASS }}
+        run: python main.py
